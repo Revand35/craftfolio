@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Minecraft-inspired palette: dark stone/cave base for content sections,
+     grass green + oak brown as primary accents, day-sky blue reserved for
+     the Hero backdrop behind the voxel island. */
+  --color-bg: 30 28 24;
+  --color-bg-alt: 24 22 19;
+  --color-surface: 58 54 46;
+  --color-surface-hover: 72 67 57;
+  --color-primary: 93 138 58; /* grass green */
+  --color-secondary: 139 90 43; /* oak/dirt brown */
+  --color-text: 241 239 227; /* parchment/cream */
+  --color-muted: 184 180 166; /* faded tan */
+  --color-border: 20 18 15; /* bevel shadow (near-black) */
+
+  --color-grass: 93 138 58;
+  --color-dirt: 139 90 43;
+  --color-stone: 122 122 114;
+  --color-sky: 126 200 227;
+  --color-sky-light: 191 233 255;
+  --color-sun: 255 214 107;
+
+  --color-bevel-light: 255 255 255;
+  --color-bevel-dark: 0 0 0;
+}
+
+* {
+  border-color: rgb(var(--color-border));
+}
+
+html {
+  scrollbar-color: rgb(var(--color-grass) / 0.5) transparent;
+  image-rendering: pixelated;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* SwordCursor sets a custom sword cursor on <body>; keep text fields usable. */
+input,
+textarea {
+  cursor: text;
+}
+
+::selection {
+  background-color: rgb(var(--color-sun) / 0.5);
+  color: rgb(20 18 15);
+}
+
+/* Blocky inventory-panel surface: opaque (no blur — Minecraft GUIs don't
+   glass-blur) with a pixel bevel border instead of a soft shadow. */
+.panel {
+  background: rgb(var(--color-surface) / 0.96);
+  border: 2px solid rgb(var(--color-border));
+  box-shadow: var(--tw-shadow, none);
+}
+
+.pixel-border {
+  box-shadow:
+    inset 2px 2px 0 0 rgb(var(--color-bevel-light) / 0.25),
+    inset -2px -2px 0 0 rgb(var(--color-bevel-dark) / 0.45);
+}
+
+.text-gradient {
+  background: linear-gradient(
+    120deg,
+    rgb(var(--color-grass)),
+    rgb(var(--color-sun))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.noise-grid {
+  background-image:
+    linear-gradient(rgb(var(--color-border) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-border) / 0.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Classic Minecraft button: flat fill, light bevel top/left, dark bevel
+   bottom/right; on press the bevel inverts and content nudges down 2px. */
+.mc-btn {
+  position: relative;
+  border: 2px solid rgb(var(--color-border));
+  box-shadow:
+    inset 2px 2px 0 0 rgb(255 255 255 / 0.35),
+    inset -2px -2px 0 0 rgb(0 0 0 / 0.4);
+  image-rendering: pixelated;
+}
+
+.mc-btn:active {
+  box-shadow:
+    inset -2px -2px 0 0 rgb(255 255 255 / 0.25),
+    inset 2px 2px 0 0 rgb(0 0 0 / 0.4);
+  transform: translateY(2px);
+}
